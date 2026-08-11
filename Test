@@ -1,0 +1,63 @@
+#1. Define the 4 Math Functions
+
+def add(a, b):
+  return a + b
+  
+def subtract(a, b):
+  return a - b
+  
+def multiply(a, b):
+  return a * b
+  
+def divide(a, b):
+  if b == 0: 
+    raise ZeroDivisionError("Cannot divide by zero!")
+  return a / b
+
+#2. Main Program Block
+
+def main():
+  print("Function Calculator")
+  print("1. Add (+)")
+  print("2. Subtract (-)")
+  print("3. Multiply (*)")
+  print("4. Divide (/)")
+  
+#Try to catch ZeroDivisionError and ValueError without crashing.
+
+try:
+  choice = input("\nSelect operation (1-4): ").strip()
+  
+  if choice not in ["1", "2", "3", "4"]:
+    print("Choice Invalid! Please proceed to select an option from 1-4.")
+  
+  #Get float inputs from the user
+  num1 = float(input("Enter first number: "))
+  num2 = float(input("Enter second number: "))
+  
+  #Perform the selected calculation
+  if choice == "1":
+    result = add(num1, num2)
+    print(f"Result:{num1} + {num2} = {result}")
+  
+  elif choice == "2":
+    result = subtract(num1, num2)
+    print(f"Result:{num1} - {num2} = {result}")
+    
+  elif choice == "3":
+    result = multiply(num1, num2)
+    print(f"Result:{num1} * {num2} = {result}")
+    
+  elif choice == "4":
+    result = divide(num1, num2)
+    print(f"Result:{num1} / {num2} = {result}")
+    
+except ValueError:
+  print("Error! Input invalid! Please enter valid numbers.")
+  
+except ZeroDivisionError as e:
+  print(f"Error: {e}")
+  
+#name the program
+__name__ == "_main_"
+main()
